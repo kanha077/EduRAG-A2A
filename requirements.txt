@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+ollama
+chromadb
+sentence-transformers
+pydantic
+pydantic-settings
+langfuse
+pymupdf
+faiss-cpu
+python-dotenv
+httpx
+python-multipart

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduRAG-A2A Interactive Tutor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for Upload & Status -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>EduRAG-A2A</h2>
+            </div>
+            
+            <div class="upload-section">
+                <h3><i class="fa-solid fa-book"></i> Knowledge Base</h3>
+                <div class="upload-dropzone" id="dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag & Drop PDF or Click</p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+                <div id="uploadStatus" class="upload-status"></div>
+            </div>
+
+            <div class="settings-section">
+                <h3><i class="fa-solid fa-sliders"></i> Difficulty</h3>
+                <select id="difficultySelect" class="glass-input">
+                    <option value="School">School</option>
+                    <option value="UG" selected>Undergraduate</option>
+                    <option value="PG">Postgraduate</option>
+                    <option value="Interview">Interview Prep</option>
+                    <option value="Research">Research</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <h1>AI Teaching Assistant</h1>
+                <p>Ask anything about your uploaded documents.</p>
+            </div>
+            
+            <div class="chat-history" id="chatHistory">
+                <div class="message system-msg">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="content">
+                        <p>Hello! Upload a PDF on the left and ask me a question to generate a structured, easy-to-learn educational module.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper glass-panel">
+                    <input type="text" id="queryInput" placeholder="Explain Normalization in DBMS...">
+                    <button id="micBtn" class="mic-btn" title="Hold or click to speak"><i class="fa-solid fa-microphone"></i></button>
+                    <button id="sendBtn" class="send-btn" title="Send query"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Template for Composer Response -->
+    <template id="composerTemplate">
+        <div class="learning-module">
+            <div class="module-header">
+                <h2 class="module-title"></h2>
+                <span class="badge difficulty-badge"></span>
+                <span class="badge confidence-badge"></span>
+            </div>
+            
+            <div class="module-section">
+                <h3><i class="fa-solid fa-book-open"></i> Explanation</h3>
+                <p class="explanation-text"></p>
+            </div>
+            
+            <div class="module-grid">
+                <div class="module-section grid-item">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Analogy</h3>
+                    <p class="analogy-text"></p>
+                </div>
+                <div class="module-section grid-item">
+                    <h3><i class="fa-solid fa-eye"></i> Visual Intuition</h3>
+                    <p class="visual-text"></p>
+                </div>
+            </div>
+
+            <div class="module-section">
+                <h3><i class="fa-solid fa-list-check"></i> Examples</h3>
+                <ul class="examples-list"></ul>
+            </div>
+            
+            <div class="module-section highlight-danger">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> Common Mistakes</h3>
+                <ul class="mistakes-list"></ul>
+            </div>
+            
+            <div class="module-section">
+                <h3><i class="fa-solid fa-clipboard-question"></i> Quiz Questions</h3>
+                <div class="quiz-container"></div>
+            </div>
+        </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

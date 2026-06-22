@@ -1,0 +1,22 @@
+[project]
+name = "edurag-a2a"
+version = "0.1.0"
+description = "Agent-to-Agent educational Retrieval-Augmented Generation system"
+authors = [
+    {name = "User", email = "user@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "ollama",
+    "chromadb",
+    "sentence-transformers",
+    "pydantic",
+    "pydantic-settings",
+    "langfuse",
+    "pymupdf",
+    "python-dotenv",
+    "httpx"
+]

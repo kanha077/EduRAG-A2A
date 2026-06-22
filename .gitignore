@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+chroma_data/
+knowledge/**/*.pdf
+knowledge/**/*.txt
+.pytest_cache/
+
+# Virtual Environments
+myvnv/
+venv/
+.venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
