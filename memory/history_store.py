@@ -1,4 +1,4 @@
-from typing import List
+]from typing import List
 from schemas.message import Message
 
 class HistoryStore:
